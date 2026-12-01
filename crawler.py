@@ -7,6 +7,7 @@ server = "https://www.jedipedia.net"
 agenda = [root]
 
 visited = set()
+pages = {}
 
 while agenda:
     url = agenda.pop()
@@ -27,20 +28,26 @@ while agenda:
     if r.status_code != 200:
         continue
 
-    #only HTML
-        if "text/html" not in r.headers.get("Content-Type", ""):
-            continue
+    # only HTML
+    if "text/html" not in r.headers.get("Content-Type", ""):
+        continue
 
-    # Parse the page and find all links
+    # Parse page & find all links
     soup = BeautifulSoup(r.content, "html.parser")
     #print(soup)
+
+    # Get text for indexer
+    pages[url] = soup.get_text(separator=" ", strip=True)
+
     for link in soup.select("a[href]"):
     
             # Get the absolute URL of the link, and remove any fragment (the part after #)
             target, _ = urldefrag(urljoin(r.url, link["href"]))
-            if urlparse(target).netloc == urlparse(server).netloc or target.startswith(root + "/"):
-                if target not in visited and target not in agenda:
-                            agenda.append(target)
-                            print("Found ", target)
-                #print("Found ", target)
+            if urlparse(target).netloc == urlparse(server).netloc: #compare only server adress
+                if not target.startswith(server + "/w/index.php?"): #reduction of targets, excluding unnecessary pages
+                    if target not in visited and target not in agenda: #output and append only pages that havent been visited before
+                                agenda.append(target)
+                                print("Found ", target)
+
+    print(f"Crawled {len(pages)} pages.")
 
