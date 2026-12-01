@@ -9,16 +9,14 @@ agenda = [root]
 
 visited = set()
 pages = {}
-set_of_urls = []
 
-words = input()
-
-def search():
+def search(user_input):
 
         #1. change word input into single words
-        word = words.lower().split()
+        words = user_input.lower().split() 
 
         #2. check if word input is in dictionary
+        set_of_urls = []
         for word in words:
             url_for_this_word = set(pages.get(word, []))
             set_of_urls.append(url_for_this_word)
@@ -76,9 +74,11 @@ while agenda:
                     print("Found ", target)
 
     print(f"Crawled {len(pages)} pages.")
-    search()
 
-print(set_of_urls)
+user_input = input("Enter words")
+results = search(user_input)
+
+print(results)
         
 
     
