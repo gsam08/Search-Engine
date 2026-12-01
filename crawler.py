@@ -1,4 +1,5 @@
 import requests
+import re
 from bs4 import BeautifulSoup
 from urllib.parse import urldefrag, urljoin, urlparse
 
@@ -8,6 +9,22 @@ agenda = [root]
 
 visited = set()
 pages = {}
+set_of_urls = []
+
+words = input()
+
+def search():
+
+        #1. change word input into single words
+        word = words.lower().split()
+
+        #2. check if word input is in dictionary
+        for word in words:
+            url_for_this_word = set(pages.get(word, []))
+            set_of_urls.append(url_for_this_word)
+
+        #3. returns the list with links that are associated with the key word
+        return set_of_urls
 
 while agenda:
     url = agenda.pop()
@@ -50,13 +67,18 @@ while agenda:
 
     for link in soup.select("a[href]"):
     
-            # Get the absolute URL of the link, and remove any fragment (the part after #)
-            target, _ = urldefrag(urljoin(r.url, link["href"]))
-            if urlparse(target).netloc == urlparse(server).netloc: #compare only server adress
-                if not target.startswith(server + "/w/index.php?"): #reduction of targets, excluding unnecessary pages
-                    if target not in visited and target not in agenda: #output and append only pages that havent been visited before
-                                agenda.append(target)
-                                print("Found ", target)
+        # Get the absolute URL of the link, and remove any fragment (the part after #)
+        target, _ = urldefrag(urljoin(r.url, link["href"]))
+        if urlparse(target).netloc == urlparse(server).netloc: #compare only server adress
+            if not target.startswith(server + "/w/index.php?"): #reduction of targets, excluding unnecessary pages
+                if target not in visited and target not in agenda: #output and append only pages that havent been visited before
+                    agenda.append(target)
+                    print("Found ", target)
 
     print(f"Crawled {len(pages)} pages.")
+    search()
 
+print(set_of_urls)
+        
+
+    
