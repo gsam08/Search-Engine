@@ -1,8 +1,9 @@
 import requests
 from bs4 import BeautifulSoup
+from urllib.parse import urldefrag, urljoin, urlparse
 
-root = "https://info.cern.ch/hypertext/WWW/TheProject.html"
-server = "https://info.cern.ch"
+root = "https://www.jedipedia.net/wiki/Jedipedia:Hauptseite"
+server = "https://www.jedipedia.net"
 agenda = [root]
 
 visited = set()
@@ -27,22 +28,19 @@ while agenda:
         continue
 
     #only HTML
-    if "text/html" not in r.headers.get("Content-Type", ""):
-        continue
+        if "text/html" not in r.headers.get("Content-Type", ""):
+            continue
 
     # Parse the page and find all links
     soup = BeautifulSoup(r.content, "html.parser")
     #print(soup)
     for link in soup.select("a[href]"):
-        target = link["href"]
-        print(target)
-        
-        # Handle relative links
-        if target.startswith("/"):
-            target = server + target
-        elif not target.startswith("http"):
-            target = r.url.rsplit("/", 1)[0] + "/" + target
+    
+            # Get the absolute URL of the link, and remove any fragment (the part after #)
+            target, _ = urldefrag(urljoin(r.url, link["href"]))
+            if urlparse(target).netloc == urlparse(server).netloc or target.startswith(root + "/"):
+                if target not in visited and target not in agenda:
+                            agenda.append(target)
+                            print("Found ", target)
+                #print("Found ", target)
 
-        if target.startswith(server) and target not in visited and target not in agenda:
-            agenda.append(target)
-            print("Found ", target)
