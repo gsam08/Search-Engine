@@ -6,5 +6,5 @@
 
 (01.12):
 - started working the in-memory index with a simple dictionary
-- started writing the search function to seach the dictionary
+- writing the search function to search the dictionary manually
 
