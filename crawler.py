@@ -36,8 +36,17 @@ while agenda:
     soup = BeautifulSoup(r.content, "html.parser")
     #print(soup)
 
-    # Get text for indexer
-    pages[url] = soup.get_text(separator=" ", strip=True)
+    # get the text from the website
+    raw_text = soup.get_text(separator=' ', strip=True)
+
+    # clean the raw text
+    clean_text = set(re.findall(r'\w+', raw_text.lower()))
+
+    # iterate through every word to have each as a key for the dictionary
+    for text in clean_text:
+        if text not in pages:
+            pages[text] = []
+        pages[text].append(url)
 
     for link in soup.select("a[href]"):
     
