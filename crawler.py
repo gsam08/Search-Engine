@@ -22,7 +22,9 @@ def search(user_input):
             set_of_urls.append(url_for_this_word)
 
         #3. returns the list with links that are associated with the key word
-        return set_of_urls
+        # if more words are used give only the urls where both words are included
+        return list(set.intersection(*set_of_urls)) # * unpacks the list into individual arguments
+        #return set_of_urls
 
 while agenda:
     url = agenda.pop()
