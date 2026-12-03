@@ -8,7 +8,7 @@ def home():
 
 @app.route("/search")
 def search():
-    search_word = request.args.get("search")
+    search_word = request.args.get("q")
     return render_template("search.html", title=search_word)
 
 if __name__ == "__main__":
