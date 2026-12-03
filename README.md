@@ -8,3 +8,9 @@
 - started working the in-memory index with a simple dictionary
 - writing the search function to search the dictionary manually
 
+(03.12):
+- rewrote the index with the whoosh library
+- started working on the flask app 
+- started working on the search function with whoosh?
+
+
