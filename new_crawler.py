@@ -36,12 +36,17 @@ while agenda:
 
     visited.add(url)
 
-    # Get the page
-    r = requests.get(
-        url,
-        headers={"User-Agent": "TestCrawler/1.0"},
-        timeout=15,
-    )
+    try:
+        # Get the page
+        r = requests.get(
+            url,
+            headers={"User-Agent": "TestCrawler/1.0"},
+            timeout=15,
+        )
+
+    except Exception as e:
+        print(f"  [FEHLER] bei {url}: {e}")
+        continue
 
     # Check the status code and skip if not 200 OK
     #print("Get", r.status_code, r.url)
@@ -61,9 +66,9 @@ while agenda:
 
     # replaced dictionary with woosh library
     writer.add_document(url=url, content=raw_text) # woosh already cleans the text
-    
+
     for link in soup.select("a[href]"):
-    
+
         # Get the absolute URL of the link, and remove any fragment (the part after #)
         target, _ = urldefrag(urljoin(r.url, link["href"]))
         if urlparse(target).netloc == urlparse(server).netloc: #compare only server adress
