@@ -1,5 +1,5 @@
 import requests
-import re
+import os, os.path
 from bs4 import BeautifulSoup
 from urllib.parse import urldefrag, urljoin, urlparse
 from whoosh.index import create_in
@@ -14,14 +14,26 @@ visited = set()
 
 # copied from example file for woosh library, ix is the index where woosh saves the data
 schema = Schema(url=ID(stored=True), content=TEXT(stored=True))
+
+# create an index if it does not exist already
+if not os.path.exists("indexdir"):
+    os.mkdir("indexdir")
+
 ix = create_in("indexdir", schema)
 writer = ix.writer()
 
+MAX_PAGES = 1000 # limit hinzugefügt, um erstmal zu schauen
+
 while agenda:
+
+    if len(visited) >= MAX_PAGES:
+        break
+
     url = agenda.pop()
 
     if url in visited:
         continue
+
     visited.add(url)
 
     # Get the page
@@ -63,13 +75,3 @@ while agenda:
 
 # write the index to the disk
 writer.commit()
-
-# Retrieving data
-with ix.searcher() as searcher:
-    # find entries with the words 'first' AND 'last'
-    query = QueryParser("content", ix.schema).parse(input("Enter word: "))
-    results = searcher.search(query)
-
-    # print all results
-    for r in results:
-        print(r)
