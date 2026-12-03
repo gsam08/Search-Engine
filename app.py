@@ -1,5 +1,4 @@
 from flask import Flask, request, render_template
-from whtest import whoosh_output
 
 app = Flask(__name__)
 
