@@ -40,12 +40,12 @@ while agenda:
         # Get the page
         r = requests.get(
             url,
-            headers={"User-Agent": "TestCrawler/1.0"},
+            headers={"User-Agent": "JediCrawler/1.0"},
             timeout=15,
         )
 
     except Exception as e:
-        print(f"  [FEHLER] bei {url}: {e}")
+        print(f"  Error {url}: {e}")
         continue
 
     # Check the status code and skip if not 200 OK
