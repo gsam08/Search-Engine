@@ -73,7 +73,7 @@ while agenda:
         # Get the absolute URL of the link, and remove any fragment (the part after #)
         target, _ = urldefrag(urljoin(r.url, link["href"]))
         if urlparse(target).netloc == urlparse(server).netloc: #compare only server adress
-            if not target.startswith(server + "/w/index.php?") and not target.startswith(server + "/wiki/Kategorie:") and not target.startswith(server + "/wiki/Benutzer") and not target.startswith(server + "/wiki/Spezial:") and not target.startswith(server + "/wiki/Jedipedia:"): #reduction of targets, excluding unnecessary pages
+            if not target.startswith(server + "/w/") and not target.startswith(server + "/wiki/Kategorie:") and not target.startswith(server + "/wiki/Benutzer") and not target.startswith(server + "/wiki/Spezial:") and not target.startswith(server + "/wiki/Jedipedia:") and not target.startswith(server + "/wiki/Diskussion:")and not target.endswith(".jpg"): #reduction of targets, excluding unnecessary pages
                 if target not in visited and target not in agenda: #output and append only pages that havent been visited before
                     agenda.append(target)
                     print("Found ", target)
