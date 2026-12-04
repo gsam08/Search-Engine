@@ -14,7 +14,7 @@ def searching(search_word):
 
         for result in results:
             results_list.append({
-                #"title": result["title"]
+                "title": result["title"],
                 "url": result["url"],
                 "content": result["content"]
             })

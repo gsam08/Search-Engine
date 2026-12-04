@@ -22,7 +22,7 @@ if not os.path.exists("indexdir"):
 ix = create_in("indexdir", schema)
 writer = ix.writer()
 
-MAX_PAGES = 1000 # limit hinzugefügt, um erstmal zu schauen
+MAX_PAGES = 10 # limit hinzugefügt, um erstmal zu schauen
 
 while agenda:
 
@@ -63,7 +63,7 @@ while agenda:
 
     # get the title and content from the website
     raw_text = soup.get_text(separator=' ', strip=True)
-    title = soup.title.get_text(strip=True) if soup.title else None
+    title = soup.title.get_text(strip=True).split("–")[0] if soup.title else None
 
     # replaced dictionary with woosh library
     writer.add_document(url=url, title=title, content=raw_text) # woosh already cleans the text
