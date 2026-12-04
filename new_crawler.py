@@ -22,7 +22,7 @@ if not os.path.exists("indexdir"):
 ix = create_in("indexdir", schema)
 writer = ix.writer()
 
-MAX_PAGES = 10 # limit hinzugefügt, um erstmal zu schauen
+MAX_PAGES = 1000 # limit hinzugefügt, um erstmal zu schauen
 
 while agenda:
 
@@ -63,7 +63,7 @@ while agenda:
 
     # get the title and content from the website
     raw_text = soup.get_text(separator=' ', strip=True)
-    title = soup.title.get_text(strip=True).split("–")[0] if soup.title else None
+    title = soup.title.get_text(strip=True).split("– Jedipedia.net")[0] if soup.title else None
 
     # replaced dictionary with woosh library
     writer.add_document(url=url, title=title, content=raw_text) # woosh already cleans the text
@@ -73,7 +73,7 @@ while agenda:
         # Get the absolute URL of the link, and remove any fragment (the part after #)
         target, _ = urldefrag(urljoin(r.url, link["href"]))
         if urlparse(target).netloc == urlparse(server).netloc: #compare only server adress
-            if not target.startswith(server + "/w/index.php?"): #reduction of targets, excluding unnecessary pages
+            if not target.startswith(server + "/w/index.php?") and not target.startswith(server + "/wiki/Kategorie:") and not target.startswith(server + "/wiki/Benutzer") and not target.startswith(server + "/wiki/Spezial:") and not target.startswith(server + "/wiki/Jedipedia:"): #reduction of targets, excluding unnecessary pages
                 if target not in visited and target not in agenda: #output and append only pages that havent been visited before
                     agenda.append(target)
                     print("Found ", target)
