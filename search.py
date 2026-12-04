@@ -1,7 +1,5 @@
 from whoosh import index
-from whoosh.fields import *
 from whoosh.qparser import QueryParser
-from app import search
 
 def searching(search_word):
     
@@ -10,8 +8,8 @@ def searching(search_word):
 
     with ix.searcher() as s:
         # find entries with the words 'first' AND 'last'
-        search_word = search("q")
-        results = s.search(search_word)
+        query = QueryParser("content", ix.schema).parse(search_word)
+        results = s.search(query)
 
         # print all results
         for r in results:
