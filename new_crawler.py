@@ -61,11 +61,12 @@ while agenda:
     soup = BeautifulSoup(r.content, "html.parser")
     #print(soup)
 
-    # get the text from the website
+    # get the title and content from the website
     raw_text = soup.get_text(separator=' ', strip=True)
+    title = soup.title.get_text(strip=True) if soup.title else None
 
     # replaced dictionary with woosh library
-    writer.add_document(url=url, content=raw_text) # woosh already cleans the text
+    writer.add_document(url=url, title=title, content=raw_text) # woosh already cleans the text
 
     for link in soup.select("a[href]"):
 
