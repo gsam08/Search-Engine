@@ -13,7 +13,7 @@ agenda = [root]
 visited = set()
 
 # copied from example file for woosh library, ix is the index where woosh saves the data
-schema = Schema(url=ID(stored=True), content=TEXT(stored=True))
+schema = Schema(url=ID(stored=True), title=TEXT(stored=True), content=TEXT(stored=True))
 
 # create an index if it does not exist already
 if not os.path.exists("indexdir"):
