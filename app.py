@@ -1,4 +1,5 @@
 from flask import Flask, request, render_template
+from search import searching
 
 app = Flask(__name__)
 
@@ -9,7 +10,9 @@ def home():
 @app.route("/search")
 def search():
     search_word = request.args.get("q")
-    return render_template("search.html", title=search_word)
+
+    results = searching(search_word)
+    return render_template("search.html", title=search_word, results=results)
 
 if __name__ == "__main__":
     app.run(debug=True)
