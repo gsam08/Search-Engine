@@ -11,6 +11,16 @@
 (03.12):
 - rewrote the index with the whoosh library
 - started working on the flask app 
-- started working on the search function with whoosh?
+- started working on the search function with whoosh
+
+(04.12):
+- updated crawler with some constraints and crawled final index
+    - added title also as variable for the index
+- continued working on the front end of the flask app
+    - get links and title as output
+    - started working on getting some example text from content as output
+- finished seach function 
+
+
 
 
