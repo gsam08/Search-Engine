@@ -6,3 +6,8 @@
 2. Week:
 - replace memory index with woosh library 
 - Build the flask app 
+
+3. Week:
+- Whoosh: Relevanz sortieren (https://whoosh.readthedocs.io/en/latest/api/scoring.html)
+- Content, der unter dem Link angezeigt wird, zuschneiden (https://whoosh.readthedocs.io/en/latest/highlight.html)
+- Seite hübscher machen (CSS)
