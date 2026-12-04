@@ -1,10 +1,19 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>{{ title }}</title>
+        <title>{{ title.upper() }}</title>
     </head>
     <body>
-        <h1>Results for: {{ title }}</h1>
-        <p> {{ results }} </p>
+        <h1>Results for: {{ title.upper() }}</h1>
+        {% for result in results %}
+            <div>
+                
+                </a>
+                <a href="{{ result['url'] }}">
+                    {{ result['url'] }}
+                </a>
+                <p>{{ result['content'][:100] }}</p>
+            </div>
+        {% endfor %}
     </body>
 </html>
