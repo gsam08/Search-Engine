@@ -12,7 +12,9 @@ def search():
     search_word = request.args.get("q")
 
     results = searching(search_word)
-    return render_template("search.html", title=search_word, results=results)
+    for r in results:
+                show= [r["url"]]
+    return render_template("search.html", title=search_word, results=show)
 
 if __name__ == "__main__":
     app.run(debug=True)
