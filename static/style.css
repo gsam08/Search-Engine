@@ -1,14 +1,24 @@
+@font-face {
+    font-family: 'SFDistantGalaxy';
+    src: url("SF Distant Galaxy.ttf") format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
 body {
-  background-color: navy !important;
+  background-image: url("Stars_sky.jpg");
+  font-family: Impact, sans-serif;
 }
 
 h1 {
+  font-family: 'SFDistantGalaxy', sans-serif;
   color: yellow;
-  margin-left: 20px;
+  text-align: center;
 }
 
 h2 {
   color: yellow;
+  ;
 }
 
 p {

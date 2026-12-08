@@ -1,18 +1,19 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <title>{{ title.upper() }}</title>
+        <title>{{ title.lower() }}</title>
         <link rel="stylesheet" href="\static\style.css">
     </head>
     <body>
-        <h1>Results for: {{ title.upper() }}</h1>
+        <h2>Results for: {{ title.upper() }}</h2>
         {% for result in results %}
             <div>
-                <h2>
+                <h3>
                     <a href="{{ result['url'] }}">
                         {{ result['title'] }}
                     </a>
-                </h2>
+                </h3>
+                <p>Result score:{{ result['score'] }}</p>
                 <p>{{ result['content'][300:500] }}</p>
             </div>
         {% endfor %}
