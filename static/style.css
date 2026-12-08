@@ -8,6 +8,7 @@
 body {
   background-image: url("Stars_sky.jpg");
   background-size: cover;
+  background-attachment: fixed;
   font-family: Verdana, sans-serif;
   
 }
