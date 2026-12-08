@@ -7,20 +7,30 @@
 
 body {
   background-image: url("Stars_sky.jpg");
-  font-family: Impact, sans-serif;
+  background-size: cover;
+  font-family: Verdana, sans-serif;
+  
 }
 
 h1 {
   font-family: 'SFDistantGalaxy', sans-serif;
-  color: yellow;
+  color: #FBE122;
   text-align: center;
 }
 
 h2 {
-  color: yellow;
-  ;
+  color: #F5F5F5;
+}
+
+h3 {
+  font-family: Impact, sans-serif;
+  color: #3B82F6;
 }
 
 p {
-  color: yellow;
+  color: #556567;
+}
+
+form {
+  color: #394A59
 }
