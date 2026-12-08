@@ -4,16 +4,17 @@ from whoosh import scoring
 
 def searching(search_word):
     ix = index.open_dir("indexdir")
-
+    
+    # using BM25F scorer from Whoosh to sort search results by relevance
     w = scoring.BM25F(B=0.5, content_W=1.0, title_W=4.0, K1=1.5, title_B=1, content_B=0.75)
 
+    # searching for the search_word in the content of the Whoosh indexer
     with ix.searcher(weighting=w) as s:
         query = QueryParser("content", ix.schema).parse(search_word)
-
-        results = s.search(query, limit=None)
-
-        results_list = []
-
+        results = s.search(query, limit=None) # disabling limit of 10
+        
+        # store all results in list
+        results_list = [] 
         for result in results:
 
             # include that the the content in the app gets portrayed depending the searched word
