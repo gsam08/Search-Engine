@@ -4,10 +4,12 @@ from bs4 import BeautifulSoup
 from urllib.parse import urldefrag, urljoin, urlparse
 from whoosh.index import create_in
 from whoosh.fields import *
-from whoosh.qparser import QueryParser
 
+# Our website, we choose to crawl: Jedipedia (a german website containing many information about the star wars universe)
 root = "https://www.jedipedia.net/wiki/Jedipedia:Hauptseite"
 server = "https://www.jedipedia.net"
+
+# start at Hauptseite (main page)
 agenda = [root]
 
 visited = set()
@@ -22,18 +24,17 @@ if not os.path.exists("indexdir"):
 ix = create_in("indexdir", schema)
 writer = ix.writer()
 
-MAX_PAGES = 1000 # limit hinzugefügt, um erstmal zu schauen
+MAX_PAGES = 1000 # add limit, to try crawler; full crawl needs to much time
 
 while agenda:
 
     if len(visited) >= MAX_PAGES:
         break
-
+        
+    # remove visited urls from agenda (pages top crawl) and add them to visited, to not crawl them again
     url = agenda.pop()
-
     if url in visited:
         continue
-
     visited.add(url)
 
     try:
@@ -70,10 +71,10 @@ while agenda:
 
     for link in soup.select("a[href]"):
 
-        # Get the absolute URL of the link, and remove any fragment (the part after #)
+        # Get the absolute URL of the link
         target, _ = urldefrag(urljoin(r.url, link["href"]))
-        if urlparse(target).netloc == urlparse(server).netloc: #compare only server adress
-            if not target.startswith(server + "/w/") and not target.startswith(server + "/wiki/Kategorie:") and not target.startswith(server + "/wiki/Benutzer") and not target.startswith(server + "/wiki/Spezial:") and not target.startswith(server + "/wiki/Jedipedia:") and not target.startswith(server + "/wiki/Datet:")and not target.startswith(server + "/wiki/Diskussion:") and not target.endswith(".jpg"): #reduction of targets, excluding unnecessary pages
+        if urlparse(target).netloc == urlparse(server).netloc: # compare only server adress
+            if not target.startswith(server + "/w/") and not target.startswith(server + "/wiki/Kategorie:") and not target.startswith(server + "/wiki/Benutzer") and not target.startswith(server + "/wiki/Spezial:") and not target.startswith(server + "/wiki/Jedipedia:") and not target.startswith(server + "/wiki/Vorlage") and not target.startswith(server + "/wiki/Datei")and not target.startswith(server + "/wiki/Diskussion:") and not target.endswith(".jpg"): #reduction of targets, excluding unnecessary pages
                 if target not in visited and target not in agenda: #output and append only pages that havent been visited before
                     agenda.append(target)
                     print("Found ", target)

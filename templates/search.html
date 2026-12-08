@@ -14,7 +14,7 @@
                     </a>
                 </h3>
                 <p>Result score:{{ result['score'] }}</p>
-                <p>{{ result['content'][300:500] }}</p>
+                <p>{{ result['shown_content'] | safe }}</p>
             </div>
         {% endfor %}
     </body>
