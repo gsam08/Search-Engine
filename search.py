@@ -23,7 +23,7 @@ def searching(search_word):
             results_list.append({
                 "title": result["title"],
                 "url": result["url"],
-                "content": result["content"],
+                #"content": result["content"],
                 "shown_content": shown_content,
                 "score": result.score # not in indexer, so we need .score
             })
