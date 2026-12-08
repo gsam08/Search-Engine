@@ -13,6 +13,10 @@
 - Seite hübscher machen (CSS)
 
 - all code commented?
+- schauen, dass bei mehreren Wörtern nur die Schnittmenge ausgegeben wird
 - requirements up to date?
-- design done?
-- readme done?
+- design:
+    - andere Farben?
+    - nur schwarzer Hintergrund bei Suchergebnissen?
+    - Score raus nehmen
+    - noch mehr bei Ergebnissen anzeigen?
