@@ -8,11 +8,11 @@
         <h1>Results for: {{ title.upper() }}</h1>
         {% for result in results %}
             <div>
-                <h2>{{ result['title'] }}</h2>
-                </a>
-                <a href="{{ result['url'] }}">
-                    {{ result['url'] }}
-                </a>
+                <h2>
+                    <a href="{{ result['url'] }}">
+                        {{ result['title'] }}
+                    </a>
+                </h2>
                 <p>{{ result['content'][300:500] }}</p>
             </div>
         {% endfor %}
