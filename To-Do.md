@@ -11,3 +11,8 @@
 - Whoosh: Relevanz sortieren (https://whoosh.readthedocs.io/en/latest/api/scoring.html)
 - Content, der unter dem Link angezeigt wird, zuschneiden (https://whoosh.readthedocs.io/en/latest/highlight.html)
 - Seite hübscher machen (CSS)
+
+- all code commented?
+- requirements up to date?
+- design done?
+- readme done?
