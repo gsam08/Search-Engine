@@ -1,5 +1,5 @@
 from flask import Flask, request, render_template
-from search_test import searching
+from search import searching
 
 # initialize flask app
 app = Flask(__name__)
