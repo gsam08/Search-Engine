@@ -28,7 +28,7 @@ h2 {
 
 h3 {
   font-family: Impact, sans-serif;
-  color: #3B82F6;
+  color: #F5F5F5;
 }
 
 p {
@@ -37,4 +37,8 @@ p {
 
 form {
   color: #394A59
+}
+
+a {
+    color: #911c8d;
 }
