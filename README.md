@@ -31,6 +31,12 @@ To use the engine, one must run the python script app.py, after cloning the repo
 - added displaying only one relevant part of the content depending on the seach word
 - setted more constraints to the crawler
 
+(10.12):
+- included date information in the crawler and on the website (sorting by date)
+- finished up last changes with the design
+- made everything ready for the submission
+
+
 
 
 
