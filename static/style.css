@@ -6,11 +6,14 @@
 }
 
 body {
+  font-family: Verdana, sans-serif;
+  background-color: black;
+}
+
+body.home {
   background-image: url("Stars_sky.jpg");
   background-size: cover;
   background-attachment: fixed;
-  font-family: Verdana, sans-serif;
-  
 }
 
 h1 {
