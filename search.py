@@ -6,7 +6,7 @@ def searching(search_word):
     ix = index.open_dir("indexdir")
     
     # using BM25F scorer from Whoosh to sort search results by relevance
-    w = scoring.BM25F(B=0.5, content_W=1.0, title_W=4.0, K1=1.5, title_B=1, content_B=0.75)
+    w = scoring.BM25F(B=0.5, content_W=1.0, title_W=5.0, K1=1.5, title_B=1, content_B=0.75)
 
     # searching for the search_word in the content of the Whoosh indexer
     with ix.searcher(weighting=w) as s:
@@ -25,7 +25,8 @@ def searching(search_word):
                 "url": result["url"],
                 #"content": result["content"],
                 "shown_content": shown_content,
-                "score": result.score # not in indexer, so we need .score
+                "score": result.score, # not in indexer, so we need .score
+                "date": result["date"]
             })
 
         return results_list

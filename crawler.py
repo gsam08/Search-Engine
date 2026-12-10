@@ -4,6 +4,9 @@ from bs4 import BeautifulSoup
 from urllib.parse import urldefrag, urljoin, urlparse
 from whoosh.index import create_in
 from whoosh.fields import *
+import re
+from datetime import datetime
+
 
 # Our website, we choose to crawl: Jedipedia (a german website containing many information about the star wars universe)
 root = "https://www.jedipedia.net/wiki/Jedipedia:Hauptseite"
@@ -15,7 +18,7 @@ agenda = [root]
 visited = set()
 
 # copied from example file for woosh library, ix is the index where woosh saves the data
-schema = Schema(url=ID(stored=True), title=TEXT(stored=True), content=TEXT(stored=True))
+schema = Schema(url=ID(stored=True), title=TEXT(stored=True), content=TEXT(stored=True), date=DATETIME(stored=True, sortable=True))
 
 # create an index if it does not exist already
 if not os.path.exists("indexdir"):
@@ -32,7 +35,7 @@ while agenda:
         break
         
     # remove visited urls from agenda (pages top crawl) and add them to visited, to not crawl them again
-    url = agenda.pop()
+    url = agenda.pop(0)
     if url in visited:
         continue
     visited.add(url)
@@ -64,10 +67,43 @@ while agenda:
 
     # get the title and content from the website
     raw_text = soup.get_text(separator=' ', strip=True)
+
+    # define date for website
+    def extract_date(soup):
+        pattern = (
+            r"Diese Seite wurde zuletzt am "
+            r"(\d{1,2})\. "
+            r"(Januar|Februar|März|April|Mai|Juni|Juli|"
+            r"August|September|Oktober|November|Dezember) "
+            r"(\d{4}) um \d{1,2}:\d{2} Uhr bearbeitet\."
+        )
+
+        match = re.search(pattern, raw_text)
+
+        if not match:
+            return None
+
+        day, month, year = match.groups()
+
+        months = {
+            "Januar": 1, "Februar": 2, "März": 3,
+            "April": 4, "Mai": 5, "Juni": 6,
+            "Juli": 7, "August": 8, "September": 9,
+            "Oktober": 10, "November": 11, "Dezember": 12
+        }
+
+        return datetime(
+            int(year),
+            months[month],
+            int(day)
+        )
+
     title = soup.title.get_text(strip=True).split("– Jedipedia.net")[0] if soup.title else None
+    date = extract_date(soup)
+    #print("Last edited:", date)
 
     # replaced dictionary with woosh library
-    writer.add_document(url=url, title=title, content=raw_text) # woosh already cleans the text
+    writer.add_document(url=url, title=title, content=raw_text, date=date) # woosh already cleans the text
 
     for link in soup.select("a[href]"):
 
