@@ -5,23 +5,32 @@
         <link rel="stylesheet" href="\static\style.css">
     </head>
     <body>
-        <h2>Results for: {{ title.upper() }}</h2>
-        <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="{{ url_for('search', q=request.args.get('q')) }}">Sorted by Relevance</a></li>
-            <li><a href="{{ url_for('search_date', q=request.args.get('q')) }}">Sorted by Date (last edited)</a></li>
+        <h3>Results for: {{ title.upper() }}</h3>
+        <ul class="container">
+            <li><a href="/">
+                <img src="{{ url_for('static', filename='Leuchtende_Lichtschwert-Lupe.png') }}" 
+                alt="Search" 
+                width="40">
+            </a></li>
+            <li><a class="{% if active_sort == 'relevance' %}active{% endif %}" href="{{ url_for('search', q=request.args.get('q')) }}">Sorted by Relevance</a></li>
+            <li><a class="{% if active_sort == 'date' %}active{% endif %}" href="{{ url_for('search_date', q=request.args.get('q')) }}">Sorted by Date (last edited)</a></li>
         </ul>
 
         {% for result in results %}
-            <div>
+        <div class="result">
+            <div class="result-header">
                 <h3>
-                    <a href="{{ result['url'] }}">
+                    <a href="{{ result['url'] }}" class="neon">
                         {{ result['title'] }}
                     </a>
                 </h3>
-                <p>{{ result['shown_content'] | safe }}</p>
-                <p>{{ result['date'] | safe }}</p>
+                <p class="date">
+                    Last edited on: {{ result['date'].strftime('%d.%m.%Y') }}
+                </p>
             </div>
+            <p>{{ result['shown_content'] | safe }}</p>
+            <br>
+        </div>
         {% endfor %}
     </body>
 </html>

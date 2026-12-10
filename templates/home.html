@@ -6,11 +6,15 @@
     </head>
     <body class="home">
         <h1>Welcome to Jedipedia!</h1>
-        <p>Please enter one word to get more information about the Star Wars Universe.</p>
-        <p>Quick note: the links of the websites are in german.</p>
-        <form action='/search' method='get'>
+        <p class="neon">Please enter a word to get more information about the Star Wars Universe.</p>
+        <form action='/search' method='get' class="search-bar">
             <input name='q' type='text'>
-            <button type='submit'>Search</button>
-        </form>       
+            <button type='submit'> 
+                <img src="{{ url_for('static', filename='Leuchtende_Lichtschwert-Lupe.png') }}" 
+                alt="Search" 
+                width="40">
+            </button>
+        </form>  
+        <p class="note">Quick note: The website is in German. It works best, if German search words are used.</p>     
     </body>
 </html>
