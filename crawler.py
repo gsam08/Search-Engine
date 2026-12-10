@@ -27,7 +27,7 @@ if not os.path.exists("indexdir"):
 ix = create_in("indexdir", schema)
 writer = ix.writer()
 
-MAX_PAGES = 10000 # add limit, to try crawler; full crawl needs to much time
+MAX_PAGES = 100 # add limit, to try crawler; full crawl needs to much time
 
 while agenda:
 

@@ -20,6 +20,12 @@ def search():
     # give seach_word and title, content and URL to the template for displaying in app
     return render_template("search.html", title=search_word, results=results)
 
+@app.route("/search/date")
+def search_date():
+    search_word = request.args.get("q")
+    results = searching(search_word, sort_by_date=True)
+    return render_template("search.html", title=search_word, results=results)
+
 if __name__ == "__main__":
     # start app in debug mode 
     app.run(debug=True)

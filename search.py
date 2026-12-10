@@ -2,7 +2,7 @@ from whoosh import index
 from whoosh.qparser import QueryParser
 from whoosh import scoring
 
-def searching(search_word):
+def searching(search_word, sort_by_date=False):
     ix = index.open_dir("indexdir")
     
     # using BM25F scorer from Whoosh to sort search results by relevance
@@ -11,7 +11,15 @@ def searching(search_word):
     # searching for the search_word in the content of the Whoosh indexer
     with ix.searcher(weighting=w) as s:
         query = QueryParser("content", ix.schema).parse(search_word)
-        results = s.search(query, limit=None) # disabling limit of 10
+
+        if sort_by_date:
+            results = s.search(
+                query,
+                sortedby="date",
+                reverse=True
+            )
+        else:
+            results = s.search(query, limit=None) # disabling limit of 10
         
         # store all results in list
         results_list = [] 

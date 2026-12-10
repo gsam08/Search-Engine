@@ -6,6 +6,12 @@
     </head>
     <body>
         <h2>Results for: {{ title.upper() }}</h2>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="{{ url_for('search', q=request.args.get('q')) }}">Sorted by Relevance</a></li>
+            <li><a href="{{ url_for('search_date', q=request.args.get('q')) }}">Sorted by Date (last edited)</a></li>
+        </ul>
+
         {% for result in results %}
             <div>
                 <h3>
@@ -13,7 +19,6 @@
                         {{ result['title'] }}
                     </a>
                 </h3>
-                <p>Result score:{{ result['score'] }}</p>
                 <p>{{ result['shown_content'] | safe }}</p>
                 <p>{{ result['date'] | safe }}</p>
             </div>
