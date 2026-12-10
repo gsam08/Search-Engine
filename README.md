@@ -1,7 +1,7 @@
 # Search-Engine
 
 For this search engine, we crawl the jedipedia.net server to extract titles, content, and URLs from reachable HTML pages. The crawler also stores the data in a separate index directory. To ensure that the most relevant results are displayed in the flask app, we implemented the BM25F scoring algorithm. Furthermore, we implemented highlighting to show users specific snippets of the content where their search term appears. 
-To use the engine, one must run the python script app.py.
+To use the engine, one must run the python script app.py, after cloning the repository.
 
 
 (23.11):
