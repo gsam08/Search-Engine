@@ -1,6 +1,7 @@
 from whoosh import index
 from whoosh.qparser import QueryParser
 from whoosh import scoring
+from whoosh.highlight import ContextFragmenter, HtmlFormatter, Highlighter
 
 def searching(search_word, sort_by_date=False):
     ix = index.open_dir("indexdir")
@@ -12,21 +13,30 @@ def searching(search_word, sort_by_date=False):
     with ix.searcher(weighting=w) as s:
         query = QueryParser("content", ix.schema).parse(search_word)
 
+        #sorting search results by date
         if sort_by_date:
             results = s.search(
                 query,
                 sortedby="date",
-                reverse=True
+                reverse=True, # last edited first
+                limit=None, # disabling limit of 10
+                terms=True # needed for highlighter
             )
         else:
-            results = s.search(query, limit=None) # disabling limit of 10
-        
+            results = s.search(query, limit=None, terms=True) 
+
+        # extracting snippits of sentences around search word, highlighting search word
+        results.highlighter = Highlighter(
+            fragmenter=ContextFragmenter(maxchars=500),
+            formatter=HtmlFormatter()
+        )
+
         # store all results in list
         results_list = [] 
         for result in results:
-
+            
             # include that the the content in the app gets portrayed depending the searched word
-            shown_content = result.highlights("content", top=1)
+            shown_content = result.highlights("content")
 
             results_list.append({
                 "title": result["title"],
